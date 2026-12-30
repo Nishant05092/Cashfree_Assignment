@@ -1,0 +1,44 @@
+Dataset,Evaluation Stage,Metric,Value,Unit,Notes
+BAF Bank Account Fraud,Validation,Applications in original validation file,35723,applications,Includes one row with missing fraud_bool
+BAF Bank Account Fraud,Validation,Rows excluded due to missing target,1,application,Excluded from evaluation; target labels were not imputed
+BAF Bank Account Fraud,Validation,Applications evaluated,35722,applications,35222 legitimate and 500 fraudulent
+BAF Bank Account Fraud,Validation,Fraud prevalence,0.0139969767,proportion,500 of 35722 evaluated applications
+Logistic Regression,Validation - default prediction threshold,Prediction threshold,0.5,probability,lr_model.predict; standard scikit-learn binary classification threshold
+Logistic Regression,Validation - default prediction threshold,True negatives,27181,applications,Legitimate applications correctly classified as legitimate
+Logistic Regression,Validation - default prediction threshold,False positives,8041,applications,Legitimate applications incorrectly classified as fraud
+Logistic Regression,Validation - default prediction threshold,False negatives,89,applications,Fraudulent applications incorrectly classified as legitimate
+Logistic Regression,Validation - default prediction threshold,True positives,411,applications,Fraudulent applications correctly classified as fraud
+Logistic Regression,Validation - default prediction threshold,Accuracy,0.7724091596,proportion,Not a primary decision metric because the target is highly imbalanced
+Logistic Regression,Validation - default prediction threshold,Precision - legitimate class (0),0.9967363403,proportion,Computed from validation confusion matrix
+Logistic Regression,Validation - default prediction threshold,Recall - legitimate class (0),0.7717051843,proportion,Computed from validation confusion matrix
+Logistic Regression,Validation - default prediction threshold,F1 - legitimate class (0),0.8699033476,proportion,Computed from validation confusion matrix
+Logistic Regression,Validation - default prediction threshold,Precision - fraud class (1),0.0486275438,proportion,Computed from validation confusion matrix
+Logistic Regression,Validation - default prediction threshold,Recall - fraud class (1),0.822,proportion,Computed from validation confusion matrix
+Logistic Regression,Validation - default prediction threshold,F1 - fraud class (1),0.0918230563,proportion,Computed from validation confusion matrix
+Logistic Regression,Validation - default prediction threshold,Macro precision,0.5226819420,proportion,Unweighted mean across classes
+Logistic Regression,Validation - default prediction threshold,Macro recall,0.7968525921,proportion,Unweighted mean across classes
+Logistic Regression,Validation - default prediction threshold,Macro F1,0.4808632020,proportion,Unweighted mean across classes
+Logistic Regression,Validation - default prediction threshold,Weighted precision,0.9834656836,proportion,Weighted by class support
+Logistic Regression,Validation - default prediction threshold,Weighted recall,0.7724091596,proportion,Weighted by class support
+Logistic Regression,Validation - default prediction threshold,Weighted F1,0.8590125760,proportion,Weighted by class support
+Logistic Regression,Validation - score ranking,ROC-AUC,0.8770462777,score,Calculated from y_val_clean and y_val_prob_clean
+Logistic Regression,Validation - score ranking,Average Precision (AP),0.1253117953,score,Calculated from y_val_clean and y_val_prob_clean; more informative than accuracy under class imbalance
+BAF Bank Account Fraud,Test,Applications evaluated,96843,applications,Test target labels were reported with no missing values
+BAF Bank Account Fraud,Test,Actual fraud cases,1428,applications,
+BAF Bank Account Fraud,Test,Fraud prevalence,0.0147455159,proportion,1428 of 96843 applications
+Logistic Regression,Test - score ranking,ROC-AUC,0.8743669516,score,Calculated from test labels and predicted fraud probabilities
+Logistic Regression,Test - score ranking,Average Precision (AP),0.1533589474,score,Calculated using average_precision_score
+Logistic Regression,Test - 5% capacity ranking,Review capacity,0.0499984511,proportion,4842 of 96843 applications; effectively 5%
+Logistic Regression,Test - 5% capacity ranking,Applications reviewed,4842,applications,Highest-risk applications ranked by test score
+Logistic Regression,Test - 5% capacity ranking,Score cutoff,0.8194657731,probability,Retrospective top-5% test-set cutoff; not a validation-selected fixed production threshold
+Logistic Regression,Test - 5% capacity ranking,Fraud flagged (true positives),655,applications,Fraudulent applications routed to manual review
+Logistic Regression,Test - 5% capacity ranking,Legitimate flagged (false positives),4187,applications,Legitimate applications routed to manual review
+Logistic Regression,Test - 5% capacity ranking,Fraud missed (false negatives),773,applications,Fraudulent applications not selected for review
+Logistic Regression,Test - 5% capacity ranking,Legitimate auto-approved (true negatives),91228,applications,Legitimate applications not selected for review
+Logistic Regression,Test - 5% capacity ranking,Recall at 5% review,0.4586834734,proportion,655 of 1428 fraudulent applications captured
+Logistic Regression,Test - 5% capacity ranking,Precision at 5% review,0.1352746799,proportion,655 of 4842 reviewed applications were fraudulent
+Logistic Regression,Test - 5% capacity ranking,Auto-approval fraud rate,0.0084020826,proportion,773 fraud cases among 92001 automatically approved applications
+Logistic Regression,Test - 5% capacity ranking,Lift at 5%,9.1739536583,multiple,Review queue fraud concentration divided by overall test fraud prevalence
+Handwritten rule,Pending,Rule performance,Not evaluated,status,Proposed rule: flag name_email_similarity below 0.10; evaluate on original unscaled test feature
+Model comparison,Pending,Alternative model comparison,Not evaluated,status,Only Logistic Regression results have been provided so far
+Threshold policy,Pending,Fixed threshold from validation,Not calculated,status,Derive cutoff from validation scores at 5% capacity and apply unchanged to test scores

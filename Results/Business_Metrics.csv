@@ -1,0 +1,17 @@
+Metric,Value,Unit,Business interpretation
+Total applications,96843.0,applications,Number of applications in the test set.
+Actual fraudulent applications,1428.0,applications,Fraud cases in the test set.
+Test fraud prevalence,0.014745515938167962,proportion,Share of test applications that were fraudulent.
+Review capacity,0.05,proportion,Target share of applications routed to manual review.
+Applications reviewed,4842.0,applications,Top 5% highest-scored applications selected for review.
+Fraud flagged (TP),655.0,applications,Fraudulent applications selected for manual review.
+Legitimate flagged (FP),4187.0,applications,Legitimate applications selected for manual review.
+Fraud missed (FN),773.0,applications,Fraudulent applications not selected for review.
+Legitimate auto-approved (TN),91228.0,applications,Legitimate applications not selected for review.
+Recall@5%,0.4586834733893557,proportion,Share of all fraudulent applications captured in the 5% review queue.
+Precision@5%,0.1352746798843453,proportion,Share of reviewed applications that were fraudulent.
+Auto-approval fraud rate,0.008402082586058847,proportion,Fraud share among applications not sent for review.
+Lift@5%,9.173953658291072,x,Fraud concentration in the review queue relative to random selection.
+ROC-AUC,0.874366951622655,score,Test-set ranking discrimination across classification thresholds.
+Average Precision (AP),0.15335894738999825,score,Test-set precision-recall ranking summary.
+Score cutoff at 5%,0.8194657730582264,model score,Lowest model score selected in this retrospective top-5% test ranking.
