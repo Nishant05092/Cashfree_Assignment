@@ -192,7 +192,7 @@ For real-time decisions, select a score threshold using validation data, freeze 
 
 The model-selection rule for the next experiment should be **validation Recall@5%**, with precision, auto-approval fraud rate, AP and reviewer workload considered alongside it. The test set should remain untouched until model and threshold selection are complete.
 
-## 9. Handwritten business rule (pending)
+## 9. Handwritten business rule 
 
 A simple analyst-proposed rule is:
 
@@ -222,16 +222,8 @@ The rule should not become a mandatory review condition unless it improves fraud
 - **Preprocessing leakage:** The exploratory one-hot encoding was initially performed before the temporal split. Refit all encoders and transformers on training data only for the final pipeline.
 - **Model comparison:** Logistic Regression is the baseline currently reported. Random Forest, gradient-boosted models and other alternatives have not yet been compared on the same validation protocol.
 
-## 11. Recommended next steps
 
-1. Rebuild preprocessing as a single train-fitted `ColumnTransformer` / `Pipeline`, including one-hot encoding and imputation.
-2. Select a fixed threshold on validation data and measure its review rate and fraud capture on the untouched test set.
-3. Complete the `< 0.10` raw-feature rule evaluation and compare rule-only, model-only and hybrid review strategies at the same capacity.
-4. Train at least one nonlinear model (for example, Random Forest or gradient-boosted trees) and compare models using validation Recall@5% and AP.
-5. Check calibration, month-wise performance and fairness metrics before considering any operational use.
-6. If real deployment is considered, validate the model on representative, permissioned merchant-onboarding data and agree business costs with the risk team.
-
-## 12. Reproducing the experiment
+## 11. Reproducing the experiment
 
 ### Environment
 
@@ -295,7 +287,7 @@ print("Test AP:", average_precision_score(y_test, test_scores))
 
 Use the business-metric function from the analysis notebook to calculate top-5% review results. Ensure that test metrics are computed only after model selection and threshold policy are finalised.
 
-## 13. Suggested repository structure
+## 12. Repository structure
 
 The following is a suggested layout; adapt it to the files actually present in your repository.
 
@@ -303,20 +295,21 @@ The following is a suggested layout; adapt it to the files actually present in y
 project/
 ├── README.md
 ├── notebooks/
-│   ├── 01_data_exploration.ipynb
-│   ├── 02_preprocessing_and_split.ipynb
-│   └── 03_model_training_and_evaluation.ipynb
+│   ├── 01_preprocessing_and_split.ipynb
+│   └── 02_model_training_and_evaluation.ipynb
 ├── data/
-│   ├── raw/                 # downloaded dataset; do not commit large/raw data
-│   └── processed/           # train/validation/test CSVs; generally do not commit
+│   └── sample data/                
+│        
 ├── reports/
-│   └── Cashfree_Fraud_Risk_Report_Simple.pdf
-└── requirements.txt
+│   ├── Buisness__Metrics/ 
+│   └── Model_Evaluation
+├── Readme/
+└──Cashfree_Fraud_risk_Report
 ```
 
 ## 14. Citation
 
-If you use the BAF dataset, cite the original work:
+BAF dataset:
 
 ```bibtex
 @article{jesusTurningTablesBiased2022,
