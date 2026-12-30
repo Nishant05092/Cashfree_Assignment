@@ -2,7 +2,7 @@
 
 A machine-learning prototype that ranks incoming applications by fraud risk and helps a risk team prioritise a limited number of manual reviews. The project uses the **Bank Account Fraud (BAF) Base dataset** as a proxy for an application-onboarding use case.
 
-> **Project status:** Logistic Regression baseline evaluated. The handwritten rule comparison and validation-derived fixed threshold are still pending. This is a research/portfolio prototype, not a production fraud decision system.
+> **Project status:** Logistic Regression baseline evaluated. The handwritten rule comparison and validation-derived fixed threshold are also established. This is a research/portfolio prototype, not a production fraud decision system.
 
 ## 1. Project objective
 
